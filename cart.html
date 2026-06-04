@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+</head>
+<body>
+
+<h1>Shopping Cart</h1>
+
+<ul id="cartItems"></ul>
+
+<button onclick="placeOrder()">
+Place Order
+</button>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let list =
+document.getElementById("cartItems");
+
+cart.forEach(item=>{
+let li=document.createElement("li");
+li.textContent=
+item.name+" - ₹"+item.price;
+list.appendChild(li);
+});
+
+function placeOrder(){
+alert("Order Placed Successfully");
+localStorage.clear();
+}
+
+</script>
+
+</body>
+</html>
